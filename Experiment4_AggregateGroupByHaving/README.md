@@ -38,149 +38,177 @@ HAVING condition;
 
 **Question 1**
 --
-<img width="997" height="522" alt="image" src="https://github.com/user-attachments/assets/c1f16dfa-0de7-48c6-b73e-97aa44fbec10" />
+<img width="777" height="482" alt="Screenshot 2026-11-27 131724" src="https://github.com/user-attachments/assets/9983d145-bc15-4751-8a55-1fe913993e58" />
 
 ```sql
-SELECT DoctorID,COUNT(*) AS TotalRecords
-FROM MedicalRecords
-GROUP BY DoctorID;
+SELECT 
+      Medication,
+      COUNT(*) AS TotalPrescriptions
+FROM Prescriptions
+GROUP BY Medication;
 ```
 
 **Output:**
 
-<img width="612" height="620" alt="image" src="https://github.com/user-attachments/assets/73001b8a-2706-4f59-a275-52be53198292" />
+<img width="626" height="588" alt="Screenshot 2026-11-27 131733" src="https://github.com/user-attachments/assets/418161c0-5908-4c77-8420-09c35e0e672c" />
+
 
 **Question 2**
 ---
-<img width="1189" height="544" alt="image" src="https://github.com/user-attachments/assets/72be10a7-0bf0-4240-8a3d-2f1c0de3c2b6" />
+<img width="811" height="386" alt="Screenshot 2026-11-27 131849" src="https://github.com/user-attachments/assets/ea376c0b-607e-4d17-8bc4-f0894b89fd2e" />
+
 
 ```sql
-SELECT Specialty,Gender, COUNT(*) AS TotalDoctors
-FROM Doctors
-GROUP BY Specialty,Gender ;
+SELECT
+     PatientID,
+     AVG(1 + (LENGTH(Medications) - LENGTH(REPLACE(Medications, ',','')))) AS AvgMedications
+FROM MedicalREcords
+GROUP BY PatientID;
 ```
 
 **Output:**
 
-<img width="925" height="589" alt="image" src="https://github.com/user-attachments/assets/2e6f4808-7024-4e9b-b306-75b45ae301f6" />
+<img width="952" height="517" alt="Screenshot 2026-11-27 131901" src="https://github.com/user-attachments/assets/f4a0bbc5-6e96-4b20-861b-102f9b2db5c5" />
+
 
 **Question 3**
 ---
-<img width="974" height="648" alt="image" src="https://github.com/user-attachments/assets/1841ab68-570f-428a-8b4c-3b34694a23d7" />
+<img width="662" height="527" alt="Screenshot 2026-11-27 132010" src="https://github.com/user-attachments/assets/376b17a8-057c-46c7-b15d-a838e37ccd9f" />
+
 
 ```sql
-SELECT DoctorID,COUNT(*) AS TotalPrescriptions
-FROM Prescriptions
-GROUP BY DoctorID;
+SELECT
+      DATE(AppointmentDateTime) AS AppointmentDate,
+      COUNT(*) AS TotalAppointments
+FROM Appointments
+GROUP BY DATE(AppointmentDateTime);
 ```
 
 **Output:**
 
-<img width="748" height="722" alt="image" src="https://github.com/user-attachments/assets/0068823b-ed51-4b45-a961-ec6633e11dbe" />
+<img width="737" height="501" alt="image" src="https://github.com/user-attachments/assets/b1742717-f0d1-4051-b3e4-e8aab8d27f24" />
+
 
 **Question 4**
 ---
-<img width="921" height="463" alt="image" src="https://github.com/user-attachments/assets/de7c2a2c-0003-40d2-976a-aef89b4d63aa" />
+<img width="850" height="362" alt="image" src="https://github.com/user-attachments/assets/e3e8e1fe-454b-49b9-ae07-888f5bf573a6" />
+
 
 ```sql
-SELECT SUM(income) AS total_income
-FROM employee
-WHERE age>=40;
+SELECT
+     AVG(LENGTH(email)) AS avg_email_length_below_30
+FROM customer
+WHERE city = 'Mumbai';
 ```
 
 **Output:**
 
-<img width="521" height="295" alt="image" src="https://github.com/user-attachments/assets/b64c78d3-41bd-4c9d-9bb1-741a1cc81054" />
+<img width="577" height="202" alt="image" src="https://github.com/user-attachments/assets/4db1a8ba-3a80-4b4f-a7fb-50bcfb8651cb" />
+
 
 **Question 5**
 ---
-<img width="656" height="532" alt="image" src="https://github.com/user-attachments/assets/9276b2df-4fd4-4ff5-a440-2043514a01dd" />
+<img width="593" height="385" alt="image" src="https://github.com/user-attachments/assets/c173521a-22df-46db-8544-1ecc3a83f8f1" />
+
 
 ```sql
-SELECT name AS fruit_name, inventory AS lowest_quantity
-FROM fruits
-ORDER BY inventory ASC
+SELECT
+      name AS "Employee_Name",
+      age AS "Age"
+FROM employee
+ORDER BY age ASC
 LIMIT 1;
 ```
 
 **Output:**
 
-<img width="730" height="299" alt="image" src="https://github.com/user-attachments/assets/45f0093f-9ebb-45bb-a3ed-2333e42cef9b" />
+<img width="552" height="216" alt="image" src="https://github.com/user-attachments/assets/a2bbf39b-0eab-4302-a591-778bea5a8d0d" />
+
 
 **Question 6**
 ---
-<img width="749" height="454" alt="image" src="https://github.com/user-attachments/assets/fb7b9bf9-d816-4a74-870d-7f30bf23da1b" />
+<img width="710" height="372" alt="image" src="https://github.com/user-attachments/assets/e4b5c4d2-a371-43ab-81f1-b054ddb9c3a5" />
+
 
 ```sql
-SELECT AVG(LENGTH(email)) AS avg_email_length
-FROM customer
+SELECT COUNT(*) AS COUNT
+FROM employee
+WHERE age > 32;
 ```
 
 **Output:**
 
-<img width="462" height="302" alt="image" src="https://github.com/user-attachments/assets/32dbe5f8-a782-4458-9c62-a55562262b0f" />
+<img width="410" height="235" alt="image" src="https://github.com/user-attachments/assets/c6d8eb61-353a-42de-bb39-dd211420dfa4" />
+
 
 **Question 7**
 ---
-<img width="1026" height="539" alt="image" src="https://github.com/user-attachments/assets/abd2fa4f-85db-4cb2-9646-483669cd7eeb" />
+<img width="742" height="357" alt="image" src="https://github.com/user-attachments/assets/94b6eb55-17f8-44f2-8ade-b1b1a1f68a13" />
 
 ```sql
-SELECT MAX(price)-MIN(price) AS price_diff
-FROM fruits
+SELECT SUM(purch_amt) AS TOTAL
+FROM orders;
 ```
 
 **Output:**
 
-<img width="577" height="339" alt="image" src="https://github.com/user-attachments/assets/99061384-5429-48a0-bfa6-6b8ea140d509" />
+<img width="462" height="230" alt="image" src="https://github.com/user-attachments/assets/7304d453-fa98-4033-b758-cbed7f196e0a" />
+
 
 **Question 8**
 ---
-<img width="1199" height="281" alt="image" src="https://github.com/user-attachments/assets/68d3b094-d359-49f6-a64c-7ee70d763a7c" />
+<img width="967" height="381" alt="image" src="https://github.com/user-attachments/assets/4eaabc2b-ab89-45c7-97d1-6c98826bde5a" />
+
 
 ```sql
-SELECT age, SUM(income) 
-FROM employee
-GROUP BY age
-HAVING SUM(income) > 1000000;
+SELECT (age / 5) * 5 AS age_group, SUM(salary)
+FROM customer1
+GROUP BY (age / 5) * 5
+HAVING SUM(salary) > 5000;
 ```
 
 **Output:**
 
-<img width="617" height="403" alt="image" src="https://github.com/user-attachments/assets/3c702956-8c4f-445c-b11a-8e7e33cdfa6f" />
+<img width="530" height="242" alt="image" src="https://github.com/user-attachments/assets/f12ea96d-8661-4347-8dd2-df6b525bc98e" />
+
 
 **Question 9**
 ---
-<img width="1182" height="542" alt="image" src="https://github.com/user-attachments/assets/20640768-9d7c-44dd-86bd-9d32b80a5082" />
+<img width="790" height="453" alt="image" src="https://github.com/user-attachments/assets/d21ce80d-479f-499b-849a-dc6a92b2f269" />
+
 
 ```sql
-SELECT occupation, SUM(workhour) 
-FROM employee1
-GROUP BY occupation
-HAVING SUM(workhour) > 20;
+SELECT address, AVG(salary)
+FROM customer1
+GROUP BY address
+HAVING AVG(salary) < 15000;
 ```
 
 **Output:**
 
-<img width="705" height="449" alt="image" src="https://github.com/user-attachments/assets/54e1caeb-6a24-49ef-a8bb-07bc107ece79" />
+<img width="553" height="462" alt="image" src="https://github.com/user-attachments/assets/fec9c8f5-d914-48d3-8084-c00b4a34d87d" />
+
 
 **Question 10**
 ---
-<img width="1229" height="462" alt="image" src="https://github.com/user-attachments/assets/5326e28e-817c-4cf0-a3da-b2ead9d7125e" />
+<img width="957" height="545" alt="image" src="https://github.com/user-attachments/assets/cc73c156-0a77-4666-87bf-f0913862dabf" />
+
 
 ```sql
-SELECT (age / 5) * 5 AS age_group, MIN(age)
-FROM customer1
-GROUP BY age_group
-Having MIN(age)<25;
+SELECT city, AVG(income)
+FROM employee
+GROUP BY city
+HAVING AVG(income) > 500000;
 ```
 
 **Output:**
 
-<img width="570" height="289" alt="image" src="https://github.com/user-attachments/assets/088159d0-7362-4bd8-bccc-0a7f1fed9a05" />
+<img width="532" height="317" alt="image" src="https://github.com/user-attachments/assets/e4ec9f12-21ab-47f2-9965-0e90a1b3e3c8" />
 
 
 ## Grade
-  <img width="1069" height="93" alt="image" src="https://github.com/user-attachments/assets/5cf332ee-c0a0-40e1-b25a-beeecad1e142" />
+  <img width="1110" height="230" alt="image" src="https://github.com/user-attachments/assets/45721144-21c5-4a05-9e94-3bbff582d4bc" />
+
 
 
 
